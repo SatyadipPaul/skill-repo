@@ -30,6 +30,8 @@ gauntlet-loop/
 
 The `scripts/` directory is a runnable verification harness (Node 18+, ESM) meant to be copied into the target project. Browser capture needs `playwright`; pixel diffing needs `pngjs`, with `pixelmatch` optional.
 
+**Installed for Claude Code** via `.claude/skills/gauntlet-loop` → a symlink to this folder, so `/gauntlet-loop` works in any session started in this repo without a second copy of the files to keep in sync.
+
 ---
 
 ### 🎨 framer-motion-designer

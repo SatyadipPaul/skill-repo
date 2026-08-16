@@ -1,5 +1,6 @@
 ---
 name: gauntlet-loop
+argument-hint: "[goal]"
 description: >
   Runs an adversarial builder/critic loop that iterates an artifact until a blind judge picks it over a
   named, fetchable benchmark. Use this skill when the user wants output driven to match or beat a
@@ -312,9 +313,19 @@ If you need a true dollar cap, set it at the platform level — the skill cannot
 
 ## Scripts
 
-Copy `scripts/` into the target project and adapt selectors, URLs, and viewports. They are templates,
-not a framework — they assume nothing about the project beyond Node 18+ and, for the browser scripts,
-a resolvable Playwright install.
+Copy `scripts/` into the target project, then adapt selectors, URLs, and viewports:
+
+```bash
+cp -r ${CLAUDE_SKILL_DIR}/scripts ./scripts
+npm install -D playwright pngjs pixelmatch     # only what the modality needs
+```
+
+They are templates, not a framework — they assume nothing about the project beyond Node 18+ and, for
+the browser scripts, a resolvable Playwright install.
+
+Copy them rather than running them in place: the scripts resolve `playwright` and `pngjs` from where
+they live, so executing them out of the skill directory would look for those packages there instead
+of in the project being evaluated.
 
 ```bash
 # once, at CONTRACT — refuses to overwrite an existing baseline (the bar is frozen)
